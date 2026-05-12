@@ -1,0 +1,29 @@
+{
+    "project_name": "WetPulse",
+    "version": "1.0.0",
+    "gee_project_id": "solid-century-434316-j9",
+    "study_period": {
+        "start": "2019-01-01",
+        "end": "2024-12-31"
+    },
+    "data_mode": "gee",
+    "sentinel1": {
+        "vv_threshold_db": -16.0,
+        "vh_threshold_db": -22.0,
+        "orbit": "DESCENDING",
+        "scale_meters": 30
+    },
+    "chirps": {
+        "scale_meters": 5000
+    },
+    "analysis_parameters": {
+        "sampling_frequency_per_day": 0.08333333333333333,
+        "seasonal_frequency_per_day": 0.00274,
+        "spectral_segment_years": 2,
+        "spectral_overlap_fraction": 0.5,
+        "optimal_damping": 0.5,
+        "damping_sigma": 0.3
+    },
+    "output_directory": "outputs",
+    "data_directory": "data"
+}

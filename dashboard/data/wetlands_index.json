@@ -1,0 +1,37 @@
+[
+  {
+    "id": "chilika_lake",
+    "name": "Chilika Lake",
+    "state": "Odisha"
+  },
+  {
+    "id": "keoladeo_national_park",
+    "name": "Keoladeo National Park",
+    "state": "Rajasthan"
+  },
+  {
+    "id": "loktak_lake",
+    "name": "Loktak Lake",
+    "state": "Manipur"
+  },
+  {
+    "id": "sambhar_lake",
+    "name": "Sambhar Lake",
+    "state": "Rajasthan"
+  },
+  {
+    "id": "vembanad_lake",
+    "name": "Vembanad Lake",
+    "state": "Kerala"
+  },
+  {
+    "id": "wular_lake",
+    "name": "Wular Lake",
+    "state": "Jammu & Kashmir"
+  },
+  {
+    "id": "harike_wetland",
+    "name": "Harike Wetland",
+    "state": "Punjab"
+  }
+]

@@ -1,0 +1,332 @@
+/* ================================================================
+   WetPulse Dashboard — Design System
+   Dark research-grade theme with teal accents
+   ================================================================ */
+
+/* ── Tokens ──────────────────────────────────────────────────── */
+:root {
+    --bg:            #0b0f19;
+    --surface:       #111827;
+    --surface-2:     #1e293b;
+    --surface-3:     #334155;
+    --border:        #1e293b;
+    --border-focus:  #0ea5e9;
+
+    --text-primary:  #f1f5f9;
+    --text-secondary:#94a3b8;
+    --text-muted:    #64748b;
+
+    --accent:        #22d3ee;
+    --accent-dim:    rgba(34,211,238,0.15);
+    --green:         #10b981;
+    --amber:         #f59e0b;
+    --red:           #ef4444;
+
+    --font:          'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono:          'JetBrains Mono', 'Fira Code', monospace;
+
+    --radius:        10px;
+    --radius-sm:     6px;
+    --shadow:        0 1px 3px rgba(0,0,0,0.4);
+    --shadow-lg:     0 8px 30px rgba(0,0,0,0.35);
+}
+
+/* ── Reset ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; scroll-behavior: smooth; }
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.55;
+    min-height: 100vh;
+}
+
+/* ── Header ──────────────────────────────────────────────────── */
+#app-header {
+    background: linear-gradient(135deg, var(--surface) 0%, #0f1729 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 2rem;
+}
+.header-content {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.brand h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--accent), #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.brand .subtitle {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+.brand-icon { flex-shrink: 0; }
+
+.header-meta {
+    display: flex;
+    gap: 0.5rem;
+}
+.badge {
+    font-size: 0.68rem;
+    font-weight: 500;
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(34,211,238,0.2);
+    letter-spacing: 0.02em;
+}
+
+/* ── Control Bar ─────────────────────────────────────────────── */
+#control-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.9rem 2rem;
+}
+.control-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.control-inner label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+#wetland-select {
+    font-family: var(--font);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    padding-right: 2rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--surface-3);
+    background: var(--surface-2);
+    color: var(--text-primary);
+    cursor: pointer;
+    min-width: 260px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 5h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    transition: border-color 0.2s;
+}
+#wetland-select:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.15);
+}
+#wetland-tags {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+.tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    background: var(--surface-2);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+.tag.health-excellent                     { color: #10b981; border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.10); }
+.tag.health-good                          { color: #4ade80; border-color: rgba(74,222,128,0.35); background: rgba(74,222,128,0.08); }
+.tag.health-fair                          { color: #facc15; border-color: rgba(250,204,21,0.35);  background: rgba(250,204,21,0.08); }
+.tag.health-poor                          { color: #f97316; border-color: rgba(249,115,22,0.35);  background: rgba(249,115,22,0.08); }
+.tag.health-critical                      { color: var(--red);   border-color: rgba(239,68,68,0.3);  background: rgba(239,68,68,0.08); }
+
+/* ── Metrics Strip ───────────────────────────────────────────── */
+#metrics-strip {
+    max-width: 1440px;
+    margin: 1rem auto 0;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.75rem;
+}
+.metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    transition: border-color 0.2s;
+}
+.metric-card:hover { border-color: var(--surface-3); }
+.metric-card.accent {
+    border-color: rgba(34,211,238,0.3);
+    background: linear-gradient(135deg, var(--surface), rgba(34,211,238,0.04));
+}
+.metric-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+.metric-value {
+    font-family: var(--mono);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+.metric-card.accent .metric-value { color: var(--accent); }
+.metric-sub {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+}
+
+/* ── Dashboard Grid ──────────────────────────────────────────── */
+#dashboard-grid {
+    max-width: 1440px;
+    margin: 1rem auto;
+    padding: 0 2rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.panel-wide { grid-column: 1 / -1; }
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+}
+.panel-header h3 {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.01em;
+}
+.panel-info {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+/* Map */
+#leaflet-map {
+    flex: 1;
+    min-height: 320px;
+}
+.leaflet-container { background: var(--bg) !important; }
+
+/* Gauge */
+.panel-gauge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+#wri-gauge-container {
+    width: 100%;
+    max-width: 280px;
+    padding: 1.5rem 0 0.5rem;
+}
+.gauge-label { font-size: 0.65rem; fill: var(--text-muted); font-family: var(--mono); }
+.gauge-value { font-size: 1.8rem; font-weight: 700; fill: var(--accent); font-family: var(--mono); }
+.gauge-class { font-size: 0.75rem; font-weight: 600; fill: var(--text-secondary); font-family: var(--font); }
+
+.formula-box {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+}
+.formula-box span { color: var(--accent); font-weight: 600; }
+
+/* Charts */
+.chart-container {
+    flex: 1;
+    min-height: 300px;
+    padding: 0.25rem;
+}
+
+/* Site Info */
+.panel-info-card #site-info-content {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+.info-row:last-child { border-bottom: none; }
+.info-row span:first-child {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+.info-row span:last-child {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* ── Footer ──────────────────────────────────────────────────── */
+#app-footer {
+    text-align: center;
+    padding: 1.2rem 2rem;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    #metrics-strip { grid-template-columns: repeat(3, 1fr); }
+    #dashboard-grid { grid-template-columns: 1fr; }
+    .panel-wide { grid-column: 1; }
+}
+@media (max-width: 600px) {
+    #metrics-strip { grid-template-columns: repeat(2, 1fr); }
+    #app-header, #control-bar, #metrics-strip, #dashboard-grid { padding-left: 1rem; padding-right: 1rem; }
+}
+
+/* ── Loading state ───────────────────────────────────────────── */
+.loading .chart-container,
+.loading #leaflet-map,
+.loading #wri-gauge-container {
+    opacity: 0.3;
+    pointer-events: none;
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WetPulse — Hydro-Resonance Dashboard</title>
+    <meta name="description" content="Interactive dashboard for WetPulse wetland health assessment using hydrological resonance analysis of satellite data.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Plotly -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+    <!-- App -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="app-header">
+        <div class="header-content">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="14" stroke="var(--accent)" stroke-width="2"/>
+                        <path d="M8 20 Q12 10 16 18 Q20 26 24 14" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="16" cy="16" r="3" fill="var(--accent)" opacity="0.4"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>WetPulse</h1>
+                    <p class="subtitle">Hydro-Resonance Tool for Wetland Health Assessment</p>
+                </div>
+            </div>
+            <div class="header-meta">
+                <span class="badge">Sentinel-1 SAR</span>
+                <span class="badge">CHIRPS Rainfall</span>
+                <span class="badge">SRTM Elevation</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTROL BAR -->
+    <section id="control-bar">
+        <div class="control-inner">
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <div>
+                    <label for="wetland-select">Select Wetland</label>
+                    <select id="wetland-select">
+                        <option value="">Loading wetlands…</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="year-select">Select Year</label>
+                    <select id="year-select">
+                        <option value="all">All Years (Average)</option>
+                    </select>
+                </div>
+            </div>
+            <div id="wetland-tags"></div>
+        </div>
+    </section>
+
+    <!-- METRICS STRIP -->
+    <section id="metrics-strip">
+        <div class="metric-card accent" id="mc-wri">
+            <span class="metric-label">WRI</span>
+            <span class="metric-value" id="mv-wri">—</span>
+            <span class="metric-sub" id="ms-wri">Health Class</span>
+        </div>
+        <div class="metric-card" id="mc-coherence">
+            <span class="metric-label">Seasonal Coherence</span>
+            <span class="metric-value" id="mv-coherence">—</span>
+        </div>
+        <div class="metric-card" id="mc-phase">
+            <span class="metric-label">Phase Stability</span>
+            <span class="metric-value" id="mv-phase">—</span>
+        </div>
+        <div class="metric-card" id="mc-damping">
+            <span class="metric-label">Damping Health</span>
+            <span class="metric-value" id="mv-damping">—</span>
+        </div>
+        <div class="metric-card" id="mc-lag">
+            <span class="metric-label">Phase Lag</span>
+            <span class="metric-value" id="mv-lag">—</span>
+            <span class="metric-sub">days</span>
+        </div>
+        <div class="metric-card" id="mc-zeta">
+            <span class="metric-label">Response Attenuation</span>
+            <span class="metric-value" id="mv-zeta">—</span>
+        </div>
+    </section>
+
+    <!-- DASHBOARD GRID -->
+    <main id="dashboard-grid">
+        <!-- Row 1: Map + Gauge -->
+        <div class="panel panel-map" id="panel-map">
+            <div class="panel-header">
+                <h3>Wetland Boundary</h3>
+                <span class="panel-info" id="map-info"></span>
+            </div>
+            <div id="leaflet-map"></div>
+        </div>
+
+        <div class="panel panel-gauge" id="panel-gauge">
+            <div class="panel-header"><h3>Wetland Resonance Index</h3></div>
+            <div id="wri-gauge-container">
+                <svg id="wri-gauge" viewBox="0 0 200 130" preserveAspectRatio="xMidYMid meet">
+                    <defs>
+                        <linearGradient id="gauge-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#ef4444"/>
+                            <stop offset="35%" stop-color="#f59e0b"/>
+                            <stop offset="65%" stop-color="#22d3ee"/>
+                            <stop offset="100%" stop-color="#10b981"/>
+                        </linearGradient>
+                    </defs>
+                    <path id="gauge-bg" d="M 20 110 A 80 80 0 0 1 180 110" fill="none" stroke="var(--surface-2)" stroke-width="14" stroke-linecap="round"/>
+                    <path id="gauge-track" d="M 20 110 A 80 80 0 0 1 180 110" fill="none" stroke="url(#gauge-grad)" stroke-width="14" stroke-linecap="round" opacity="0.25"/>
+                    <path id="gauge-value" d="M 20 110 A 80 80 0 0 1 180 110" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 999"/>
+                    <line id="gauge-needle" x1="100" y1="110" x2="100" y2="38" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90, 100, 110)"/>
+                    <circle cx="100" cy="110" r="5" fill="var(--text-primary)"/>
+                    <text x="15" y="126" class="gauge-label">0</text>
+                    <text x="185" y="126" class="gauge-label" text-anchor="end">1</text>
+                    <text id="gauge-text" x="100" y="98" text-anchor="middle" class="gauge-value">—</text>
+                    <text id="gauge-class" x="100" y="126" text-anchor="middle" class="gauge-class">—</text>
+                </svg>
+            </div>
+            <div class="formula-box">
+                <span>WRI</span> = C<sub>s</sub> × Φ<sub>s</sub> × D<sub>h</sub>
+            </div>
+        </div>
+
+        <!-- Row 2: Time Series (Smoothed) -->
+        <div class="panel panel-wide" id="panel-timeseries">
+            <div class="panel-header"><h3>Rainfall vs Water Extent Time Series (Smoothed)</h3></div>
+            <div id="chart-timeseries" class="chart-container"></div>
+        </div>
+
+        <!-- Row 3: Cross-Correlation -->
+        <div class="panel" id="panel-xcorr">
+            <div class="panel-header"><h3>Cross-Correlation & Phase Lag</h3></div>
+            <div id="chart-xcorr" class="chart-container"></div>
+        </div>
+
+        <!-- NEW: Monthly Climatology -->
+        <div class="panel panel-wide" id="panel-monthly">
+            <div class="panel-header"><h3 id="monthly-title">Monthly Climatology</h3></div>
+            <div id="chart-monthly" class="chart-container"></div>
+        </div>
+
+        <!-- NEW: Leave-one-year-out WRI Impact -->
+        <div class="panel panel-wide" id="panel-year-impact">
+            <div class="panel-header"><h3>Leave-One-Year-Out WRI Impact</h3></div>
+            <div id="chart-year-impact" class="chart-container"></div>
+        </div>
+
+        <!-- Site Info -->
+        <div class="panel panel-info-card" id="panel-site-info">
+            <div class="panel-header"><h3>Site Information</h3></div>
+            <div id="site-info-content">
+                <div class="info-row"><span>State</span><span id="si-state">—</span></div>
+                <div class="info-row"><span>Type</span><span id="si-type">—</span></div>
+                <div class="info-row"><span>Area</span><span id="si-area">—</span></div>
+                <div class="info-row"><span>Observations</span><span id="si-obs">—</span></div>
+                <div class="info-row"><span>Mean Elevation</span><span id="si-elev">—</span></div>
+                <div class="info-row"><span>Elev. Range</span><span id="si-elevr">—</span></div>
+                <div class="info-row"><span>Amplitude Ratio</span><span id="si-amp">—</span></div>
+                <div class="info-row"><span>Natural Period</span><span id="si-period">—</span></div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="app-footer">
+        <p>WetPulse — Satellite-based Wetland Health Assessment • Sentinel-1 • CHIRPS • SRTM • Indian Ramsar Sites</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

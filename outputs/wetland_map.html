@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_049dd9117fc1f529aa00bff40e082161 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_049dd9117fc1f529aa00bff40e082161" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_049dd9117fc1f529aa00bff40e082161 = L.map(
+                "map_049dd9117fc1f529aa00bff40e082161",
+                {
+                    center: [20.0, 78.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_8197d5f81772ec5b47b13cc3c690ccb6 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_8197d5f81772ec5b47b13cc3c690ccb6.addTo(map_049dd9117fc1f529aa00bff40e082161);
+        
+    
+        function geo_json_a57e11a507b895b8f95ba89e49ed5838_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FF5722", "fillOpacity": 0.6, "weight": 2};
+            }
+        }
+
+        function geo_json_a57e11a507b895b8f95ba89e49ed5838_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_a57e11a507b895b8f95ba89e49ed5838 = L.geoJson(null, {
+                onEachFeature: geo_json_a57e11a507b895b8f95ba89e49ed5838_onEachFeature,
+            
+                style: geo_json_a57e11a507b895b8f95ba89e49ed5838_styler,
+            ...{
+}
+        });
+
+        function geo_json_a57e11a507b895b8f95ba89e49ed5838_add (data) {
+            geo_json_a57e11a507b895b8f95ba89e49ed5838
+                .addData(data);
+        }
+            geo_json_a57e11a507b895b8f95ba89e49ed5838_add({"features": [{"geometry": {"coordinates": [[[85.1, 19.55], [85.55, 19.55], [85.55, 19.9], [85.1, 19.9], [85.1, 19.55]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_a57e11a507b895b8f95ba89e49ed5838.addTo(map_049dd9117fc1f529aa00bff40e082161);
+        
+    
+            var marker_c02c2aa238f9914599b7b2404a51c20e = L.marker(
+                [19.42, 85.21],
+                {
+}
+            ).addTo(map_049dd9117fc1f529aa00bff40e082161);
+        
+    
+            var icon_511e93c629d848f6b00ca08a6f49d526 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9454ab8c38cdf305f971781fb7c02f02 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_84b433540b7ee53c66d4f8bcd67b30dc = $(`<div id="html_84b433540b7ee53c66d4f8bcd67b30dc" style="width: 100.0%; height: 100.0%;"><b>Chilika Lake</b><br>WRI: 0.246<br>Poor</div>`)[0];
+                popup_9454ab8c38cdf305f971781fb7c02f02.setContent(html_84b433540b7ee53c66d4f8bcd67b30dc);
+            
+        
+
+        marker_c02c2aa238f9914599b7b2404a51c20e.bindPopup(popup_9454ab8c38cdf305f971781fb7c02f02)
+        ;
+
+        
+    
+    
+                marker_c02c2aa238f9914599b7b2404a51c20e.setIcon(icon_511e93c629d848f6b00ca08a6f49d526);
+            
+    
+        function geo_json_1aa8a6bf7e56986f78766c137a25e9a5_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#F44336", "fillOpacity": 0.6, "weight": 2};
+            }
+        }
+
+        function geo_json_1aa8a6bf7e56986f78766c137a25e9a5_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_1aa8a6bf7e56986f78766c137a25e9a5 = L.geoJson(null, {
+                onEachFeature: geo_json_1aa8a6bf7e56986f78766c137a25e9a5_onEachFeature,
+            
+                style: geo_json_1aa8a6bf7e56986f78766c137a25e9a5_styler,
+            ...{
+}
+        });
+
+        function geo_json_1aa8a6bf7e56986f78766c137a25e9a5_add (data) {
+            geo_json_1aa8a6bf7e56986f78766c137a25e9a5
+                .addData(data);
+        }
+            geo_json_1aa8a6bf7e56986f78766c137a25e9a5_add({"features": [{"geometry": {"coordinates": [[[77.49, 27.14], [77.55, 27.14], [77.55, 27.2], [77.49, 27.2], [77.49, 27.14]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_1aa8a6bf7e56986f78766c137a25e9a5.addTo(map_049dd9117fc1f529aa00bff40e082161);
+        
+    
+            var marker_34f92bd8d07fc965f725df7a9b8b4efd = L.marker(
+                [27.12, 77.31],
+                {
+}
+            ).addTo(map_049dd9117fc1f529aa00bff40e082161);
+        
+    
+            var icon_c618d2ac5ea3b5ccec2981f8739df4a2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c46318baf2ccd150d8b9ffaea9079b7f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c6bf788d13092d3de8ee8e74afbee3c5 = $(`<div id="html_c6bf788d13092d3de8ee8e74afbee3c5" style="width: 100.0%; height: 100.0%;"><b>Keoladeo National Park</b><br>WRI: 0.002<br>Critical</div>`)[0];
+                popup_c46318baf2ccd150d8b9ffaea9079b7f.setContent(html_c6bf788d13092d3de8ee8e74afbee3c5);
+            
+        
+
+        marker_34f92bd8d07fc965f725df7a9b8b4efd.bindPopup(popup_c46318baf2ccd150d8b9ffaea9079b7f)
+        ;
+
+        
+    
+    
+                marker_34f92bd8d07fc965f725df7a9b8b4efd.setIcon(icon_c618d2ac5ea3b5ccec2981f8739df4a2);
+            
+    
+        function geo_json_0d143f90bfe8f05b3b40dd615546bc47_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FFC107", "fillOpacity": 0.6, "weight": 2};
+            }
+        }
+
+        function geo_json_0d143f90bfe8f05b3b40dd615546bc47_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_0d143f90bfe8f05b3b40dd615546bc47 = L.geoJson(null, {
+                onEachFeature: geo_json_0d143f90bfe8f05b3b40dd615546bc47_onEachFeature,
+            
+                style: geo_json_0d143f90bfe8f05b3b40dd615546bc47_styler,
+            ...{
+}
+        });
+
+        function geo_json_0d143f90bfe8f05b3b40dd615546bc47_add (data) {
+            geo_json_0d143f90bfe8f05b3b40dd615546bc47
+                .addData(data);
+        }
+            geo_json_0d143f90bfe8f05b3b40dd615546bc47_add({"features": [{"geometry": {"coordinates": [[[93.7, 24.45], [93.92, 24.45], [93.92, 24.68], [93.7, 24.68], [93.7, 24.45]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_0d143f90bfe8f05b3b40dd615546bc47.addTo(map_049dd9117fc1f529aa00bff40e082161);
+        
+    
+            var marker_93ee80424289ad974e6bee781bd6b026 = L.marker(
+                [24.26, 93.48],
+                {
+}
+            ).addTo(map_049dd9117fc1f529aa00bff40e082161);
+        
+    
+            var icon_31f725c6da05b630de19bae47fd376e3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_85e7fb5d67d92c06c47c70bc2eb71d92 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_808986129529029d42820024bc593770 = $(`<div id="html_808986129529029d42820024bc593770" style="width: 100.0%; height: 100.0%;"><b>Loktak Lake</b><br>WRI: 0.441<br>Fair</div>`)[0];
+                popup_85e7fb5d67d92c06c47c70bc2eb71d92.setContent(html_808986129529029d42820024bc593770);
+            
+        
+
+        marker_93ee80424289ad974e6bee781bd6b026.bindPopup(popup_85e7fb5d67d92c06c47c70bc2eb71d92)
+        ;
+
+        
+    
+    
+                marker_93ee80424289ad974e6bee781bd6b026.setIcon(icon_31f725c6da05b630de19bae47fd376e3);
+            
+    
+        function geo_json_b42cf2b6dfdd8f42637ec31213395422_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FF5722", "fillOpacity": 0.6, "weight": 2};
+            }
+        }
+
+        function geo_json_b42cf2b6dfdd8f42637ec31213395422_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_b42cf2b6dfdd8f42637ec31213395422 = L.geoJson(null, {
+                onEachFeature: geo_json_b42cf2b6dfdd8f42637ec31213395422_onEachFeature,
+            
+                style: geo_json_b42cf2b6dfdd8f42637ec31213395422_styler,
+            ...{
+}
+        });
+
+        function geo_json_b42cf2b6dfdd8f42637ec31213395422_add (data) {
+            geo_json_b42cf2b6dfdd8f42637ec31213395422
+                .addData(data);
+        }
+            geo_json_b42cf2b6dfdd8f42637ec31213395422_add({"features": [{"geometry": {"coordinates": [[[74.9, 26.82], [75.2, 26.82], [75.2, 27.02], [74.9, 27.02], [74.9, 26.82]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_b42cf2b6dfdd8f42637ec31213395422.addTo(map_049dd9117fc1f529aa00bff40e082161);
+        
+    
+            var marker_f7595be383b12bdf74203bf856344b94 = L.marker(
+                [27.0, 75.0],
+                {
+}
+            ).addTo(map_049dd9117fc1f529aa00bff40e082161);
+        
+    
+            var icon_d8bd8bf881d95e8b5ebc6c788d11af54 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_518698ea4b5cce327c08b0ae06ddb158 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3a8a45fd7072a3bab2a807675b03bdfb = $(`<div id="html_3a8a45fd7072a3bab2a807675b03bdfb" style="width: 100.0%; height: 100.0%;"><b>Sambhar Lake</b><br>WRI: 0.101<br>Poor</div>`)[0];
+                popup_518698ea4b5cce327c08b0ae06ddb158.setContent(html_3a8a45fd7072a3bab2a807675b03bdfb);
+            
+        
+
+        marker_f7595be383b12bdf74203bf856344b94.bindPopup(popup_518698ea4b5cce327c08b0ae06ddb158)
+        ;
+
+        
+    
+    
+                marker_f7595be383b12bdf74203bf856344b94.setIcon(icon_d8bd8bf881d95e8b5ebc6c788d11af54);
+            
+    
+        function geo_json_cc6379808053999dd3d1f4bea5d0e54f_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#4CAF50", "fillOpacity": 0.6, "weight": 2};
+            }
+        }
+
+        function geo_json_cc6379808053999dd3d1f4bea5d0e54f_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_cc6379808053999dd3d1f4bea5d0e54f = L.geoJson(null, {
+                onEachFeature: geo_json_cc6379808053999dd3d1f4bea5d0e54f_onEachFeature,
+            
+                style: geo_json_cc6379808053999dd3d1f4bea5d0e54f_styler,
+            ...{
+}
+        });
+
+        function geo_json_cc6379808053999dd3d1f4bea5d0e54f_add (data) {
+            geo_json_cc6379808053999dd3d1f4bea5d0e54f
+                .addData(data);
+        }
+            geo_json_cc6379808053999dd3d1f4bea5d0e54f_add({"features": [{"geometry": {"coordinates": [[[76.2, 9.4], [76.6, 9.4], [76.6, 10.0], [76.2, 10.0], [76.2, 9.4]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_cc6379808053999dd3d1f4bea5d0e54f.addTo(map_049dd9117fc1f529aa00bff40e082161);
+        
+    
+            var marker_14debe2603f856d47d1c15580e6f136f = L.marker(
+                [9.5, 76.45],
+                {
+}
+            ).addTo(map_049dd9117fc1f529aa00bff40e082161);
+        
+    
+            var icon_6428afc6f342027a4e65635b2ae24a6f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4dba74622e4b04e13ac61b8c3fe2de22 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1f3d03d1dbf52ca611a03b0ec753d9a4 = $(`<div id="html_1f3d03d1dbf52ca611a03b0ec753d9a4" style="width: 100.0%; height: 100.0%;"><b>Vembanad Lake</b><br>WRI: 0.814<br>Excellent</div>`)[0];
+                popup_4dba74622e4b04e13ac61b8c3fe2de22.setContent(html_1f3d03d1dbf52ca611a03b0ec753d9a4);
+            
+        
+
+        marker_14debe2603f856d47d1c15580e6f136f.bindPopup(popup_4dba74622e4b04e13ac61b8c3fe2de22)
+        ;
+
+        
+    
+    
+                marker_14debe2603f856d47d1c15580e6f136f.setIcon(icon_6428afc6f342027a4e65635b2ae24a6f);
+            
+    
+        function geo_json_83faa15620191363f941e3ebe84e1bdf_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FFC107", "fillOpacity": 0.6, "weight": 2};
+            }
+        }
+
+        function geo_json_83faa15620191363f941e3ebe84e1bdf_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_83faa15620191363f941e3ebe84e1bdf = L.geoJson(null, {
+                onEachFeature: geo_json_83faa15620191363f941e3ebe84e1bdf_onEachFeature,
+            
+                style: geo_json_83faa15620191363f941e3ebe84e1bdf_styler,
+            ...{
+}
+        });
+
+        function geo_json_83faa15620191363f941e3ebe84e1bdf_add (data) {
+            geo_json_83faa15620191363f941e3ebe84e1bdf
+                .addData(data);
+        }
+            geo_json_83faa15620191363f941e3ebe84e1bdf_add({"features": [{"geometry": {"coordinates": [[[74.48, 34.28], [74.7, 34.28], [74.7, 34.44], [74.48, 34.44], [74.48, 34.28]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_83faa15620191363f941e3ebe84e1bdf.addTo(map_049dd9117fc1f529aa00bff40e082161);
+        
+    
+            var marker_120d85811cad1ce437cb7d042f65bcbf = L.marker(
+                [34.16, 74.33],
+                {
+}
+            ).addTo(map_049dd9117fc1f529aa00bff40e082161);
+        
+    
+            var icon_2f9dbf08ab4c1c7082ca2fc98960c701 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ed7fabf92d2534fd50609a469221bd7e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_31acc6fd25768fc5fc94b3507d918748 = $(`<div id="html_31acc6fd25768fc5fc94b3507d918748" style="width: 100.0%; height: 100.0%;"><b>Wular Lake</b><br>WRI: 0.308<br>Fair</div>`)[0];
+                popup_ed7fabf92d2534fd50609a469221bd7e.setContent(html_31acc6fd25768fc5fc94b3507d918748);
+            
+        
+
+        marker_120d85811cad1ce437cb7d042f65bcbf.bindPopup(popup_ed7fabf92d2534fd50609a469221bd7e)
+        ;
+
+        
+    
+    
+                marker_120d85811cad1ce437cb7d042f65bcbf.setIcon(icon_2f9dbf08ab4c1c7082ca2fc98960c701);
+            
+    
+        function geo_json_3b50e6ec2e0c0dc3576860a7206a9308_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FF5722", "fillOpacity": 0.6, "weight": 2};
+            }
+        }
+
+        function geo_json_3b50e6ec2e0c0dc3576860a7206a9308_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_3b50e6ec2e0c0dc3576860a7206a9308 = L.geoJson(null, {
+                onEachFeature: geo_json_3b50e6ec2e0c0dc3576860a7206a9308_onEachFeature,
+            
+                style: geo_json_3b50e6ec2e0c0dc3576860a7206a9308_styler,
+            ...{
+}
+        });
+
+        function geo_json_3b50e6ec2e0c0dc3576860a7206a9308_add (data) {
+            geo_json_3b50e6ec2e0c0dc3576860a7206a9308
+                .addData(data);
+        }
+            geo_json_3b50e6ec2e0c0dc3576860a7206a9308_add({"features": [{"geometry": {"coordinates": [[[75.1, 31.1], [75.3, 31.1], [75.3, 31.22], [75.1, 31.22], [75.1, 31.1]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_3b50e6ec2e0c0dc3576860a7206a9308.addTo(map_049dd9117fc1f529aa00bff40e082161);
+        
+    
+            var marker_1ea0926bb013d2b00501c83abe63e62d = L.marker(
+                [31.13, 75.12],
+                {
+}
+            ).addTo(map_049dd9117fc1f529aa00bff40e082161);
+        
+    
+            var icon_234467210af848c22cb81a3bde7f5b32 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_951c53db390d1ee2f0e61141d4d5ce2b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6f9c99c419844e3ae801ce782864fc94 = $(`<div id="html_6f9c99c419844e3ae801ce782864fc94" style="width: 100.0%; height: 100.0%;"><b>Harike Wetland</b><br>WRI: 0.293<br>Poor</div>`)[0];
+                popup_951c53db390d1ee2f0e61141d4d5ce2b.setContent(html_6f9c99c419844e3ae801ce782864fc94);
+            
+        
+
+        marker_1ea0926bb013d2b00501c83abe63e62d.bindPopup(popup_951c53db390d1ee2f0e61141d4d5ce2b)
+        ;
+
+        
+    
+    
+                marker_1ea0926bb013d2b00501c83abe63e62d.setIcon(icon_234467210af848c22cb81a3bde7f5b32);
+            
+</script>
+</html>
